@@ -526,9 +526,3 @@ The project is particularly focused on creating a restaurant experience that fee
 GitHub: [@Anshika113](https://github.com/Anshika113)
 
 ---
-
-## 📄 License
-
-This project is intended as a portfolio/demo project.
-
-Restaurant branding, photography, menu content, logos, and other client-specific assets should be replaced or licensed appropriately before commercial use.
