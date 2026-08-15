@@ -1,142 +1,534 @@
-# Mehfil by Kanwar — restaurant
+# Mehfil by Kanwar 🍽️
 
-Upscale North Indian restaurant, Hazratganj Lucknow. Four pages: Home, Menu,
-Private Dining, Reserve. One job — get a table reservation.
+> A premium restaurant website concept for **Mehfil by Kanwar**, an upscale North Indian dining experience in Hazratganj, Lucknow.
 
-React (Vite) frontend + FastAPI backend. **No database.** Content is served from
-`backend/app/content.py`; form submissions are held in memory and dropped on
-restart. That is intentional for a pitch demo.
+A modern, immersive restaurant website designed with a strong focus on **visual storytelling, 3D interactions, mobile responsiveness, accessibility, and table reservations**.
+
+The project uses a **React + Vite frontend** with a lightweight **FastAPI backend** for restaurant content and reservation-related API functionality.
 
 ---
 
-## Run it
+## ✨ Highlights
 
-**Frontend only** (enough to show a client — the site falls back to
-`frontend/src/data/site.js` when the API is off):
+* Premium restaurant-focused UI/UX
+* Immersive 3D visual experience
+* Interactive tasting-menu presentation
+* Responsive design for desktop, tablet, and mobile
+* Table reservation flow
+* Floating WhatsApp contact button
+* Click-to-call functionality
+* Google Maps integration
+* Restaurant reviews section
+* Restaurant structured data / Schema.org markup
+* Lazy-loaded images
+* Keyboard-accessible navigation
+* Skip-to-content accessibility support
+* `prefers-reduced-motion` support
+* Mobile sticky action bar
+* Graceful image fallbacks
+* Frontend fallback data when the backend is unavailable
+
+---
+
+## 🖥️ Pages
+
+The website is organized around four primary experiences:
+
+| Page               | Purpose                                                                                 |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| **Home**           | Restaurant introduction, hero experience, chef story, signature dishes and tasting menu |
+| **Menu**           | Complete restaurant menu and signature dishes                                           |
+| **Private Dining** | Private dining rooms and experience                                                     |
+| **Reserve**        | Table reservation and contact flow                                                      |
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+* React
+* Vite
+* JavaScript
+* CSS
+* Responsive Web Design
+* CSS 3D Transforms
+* Intersection Observer / scroll-based interactions
+
+### Backend
+
+* Python
+* FastAPI
+* Uvicorn
+
+### Development & Deployment
+
+* Git
+* GitHub
+* Vite production build
+* Cloudflare-compatible deployment
+
+---
+
+## 🏗️ Project Structure
+
+```text
+mehfil-by-kanwar/
+│
+├── backend/
+│   ├── app/
+│   │   ├── content.py
+│   │   └── main.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── public/
+│   │   ├── hero-poster.webp
+│   │   ├── chef-kanwar.webp
+│   │   ├── baithak-room.webp
+│   │   ├── durbar-room.webp
+│   │   └── dish-images/
+│   │
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── data/
+│   │   │   └── site.js
+│   │   └── styles/
+│   │       └── global.css
+│   │
+│   ├── package.json
+│   └── vite.config.js
+│
+├── tools/
+│   └── make_placeholders.py
+│
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Make sure you have installed:
+
+* Node.js
+* npm
+* Python 3.9+
+* Git
+
+---
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Anshika113/mehfil-by-kanwar.git
+
+cd mehfil-by-kanwar
+```
+
+---
+
+### 2. Run the frontend
 
 ```bash
 cd frontend
+
 npm install
-npm run dev          # http://localhost:5173
+
+npm run dev
 ```
 
-**With the API:**
+The frontend will be available at:
+
+```text
+http://localhost:5173
+```
+
+The frontend can run independently using its local fallback data.
+
+---
+
+### 3. Run the FastAPI backend
+
+Open another terminal:
 
 ```bash
 cd backend
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000    # docs at /docs
+
+python -m venv .venv
 ```
 
-Vite proxies `/api/*` to `127.0.0.1:8000`, so there's no hardcoded URL in the
-React code. Production build: `npm run build` → `frontend/dist`.
+#### Windows
+
+```bash
+.venv\Scripts\activate
+```
+
+#### macOS / Linux
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the API:
+
+```bash
+uvicorn app.main:app --reload --port 8000
+```
+
+FastAPI documentation:
+
+```text
+http://localhost:8000/docs
+```
 
 ---
 
-## The scroll / white-screen fix
+## 🔌 Frontend + Backend Communication
 
-Three separate causes. All three are handled in `frontend/src/styles/global.css`
-(section 1) — worth knowing which is which, because the same bug will show up in
-the other nine demos.
+The Vite development server proxies API requests from:
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| White flash above the header on scroll-up, or below the footer on scroll-down | Rubber-band overscroll shows the **html** background, not the app's | `html, body { background: #1C1420 }` + `overscroll-behavior: none` + `<meta name="theme-color">` |
-| Blank area under the footer that **grows** the more you scroll | Scroll-reveal elements sit `translateY(26px)` before animating in — that's real layout overflow | `#root { overflow-x: clip }` (clip, not hidden — `hidden` would break `position: sticky`) |
-| Gap under the first screen on mobile | `100vh` is taller than the visible viewport because of the URL bar | `100svh` / `100dvh` everywhere |
+```text
+/api/*
+```
 
-Two more, handled in the components: the nav goes solid plum the moment it
-leaves the hero (`.nav.is-stuck`) so scrolling back up can't reveal a
-transparent strip, and the tasting-menu cards live in an `overflow: hidden`
-sticky stage so a card mid-flight can never add page height.
+to:
 
----
+```text
+http://127.0.0.1:8000
+```
 
-## 3D
+This keeps the frontend independent from a hardcoded backend URL during development.
 
-- **Hero** — three layers on separate Z planes inside a `perspective: 900px` box
-  (room → candle haze → vignette). Slow ambient drift, no scroll-parallax, so
-  nothing can overflow.
-- **Tasting menu (signature element)** — seven courses on a sticky 3D stage.
-  Scroll progress maps to a course index; each card rises out of depth, holds at
-  Z = 0, then passes over the viewer and away. Progress dots on the left.
-- **`Tilt3D`** — pointer-driven perspective tilt on the chef portrait, the six
-  signature dish cards and the two private rooms. Inner elements use
-  `.tilt__lift` to sit forward on Z, which is what reads as depth rather than a
-  flat rotation. Off for touch and for `prefers-reduced-motion`.
-- **Buttons** lift 14px on Z on hover; brass fill wipes up from below.
+If the backend is unavailable, the frontend automatically falls back to:
 
-`prefers-reduced-motion: reduce` turns all of it off, and the tasting menu falls
-back to a plain readable list.
+```text
+frontend/src/data/site.js
+```
+
+This makes the website easier to demonstrate without requiring the API to be running.
 
 ---
 
-## Images
+## 🎨 3D Experience
 
-`frontend/public/` ships with 23 generated placeholder plates — dark atmospheric
-frames in the site's own palette, each captioned with what belongs there. They
-are not stock photos; they exist so the demo looks finished instead of showing
-empty boxes.
+The website uses CSS-based 3D effects to create a premium restaurant atmosphere without relying on a heavy 3D engine.
 
-To swap in the client's real photography, drop a WebP with the **same filename**
-into `frontend/public/`. Nothing else changes.
+### Hero
 
-| File | Ratio | Where it shows |
-|---|---|---|
-| `hero-poster.webp` | 16:9 | Hero background |
-| `chef-kanwar.webp` | 4:5 | Chef's note |
-| `baithak-room.webp`, `durbar-room.webp` | 16:10 | Private dining |
-| 19 dish files (`gilafi-seekh.webp` … `kulfi-falooda.webp`) | 3:4 | Menu + signature cards |
+The hero section uses multiple visual layers arranged on separate Z planes:
 
-To regenerate the placeholders after editing the dish list:
-`python tools/make_placeholders.py`
+```text
+Room
+  ↓
+Candle / Atmospheric Layer
+  ↓
+Vignette
+```
 
-### If images don't appear
+The layers sit inside a perspective container to create depth.
 
-**Check whether the backend is running.** The frontend asks the API first and
-only falls back to `src/data/site.js`. If uvicorn is up with an older
-`app/content.py` where `photo` is `null`, the API answer wins and every card
-shows the placeholder — even though the files are on disk and return 200. Fix:
-restart uvicorn so it picks up the current `content.py`, or stop it entirely and
-let the frontend use its own data.
+### Interactive Tasting Menu
 
-Both files must agree. `backend/app/content.py` and `frontend/src/data/site.js`
-hold the same content in the same shape — edit one, edit the other.
+The tasting menu is presented as a scroll-driven 3D experience.
 
-A missing or corrupt file is safe: the `<img>` drops itself on error and the
-captioned placeholder shows through instead of a blank frame.
+The interaction:
+
+```text
+Scroll
+  ↓
+Calculate progress
+  ↓
+Determine active course
+  ↓
+Move card through Z-space
+  ↓
+Hold at viewing position
+  ↓
+Move card away
+```
+
+Progress indicators help users understand their position within the tasting experience.
+
+### Tilt3D
+
+Interactive tilt effects are applied to:
+
+* Chef portrait
+* Signature dishes
+* Private dining rooms
+
+Inner elements use Z-axis lifting to create a stronger depth effect.
+
+The interaction is disabled for:
+
+* Touch devices
+* Users who prefer reduced motion
 
 ---
 
-## Swapping in a client
+## 📱 Responsive Design
 
-Two files hold everything: `backend/app/content.py` and
-`frontend/src/data/site.js` (same shapes — keep them in sync).
+The website is designed for:
 
-1. Name, NAP, phone, WhatsApp number, hours, geo → both files. **The NAP must
-   match the Google Business Profile letter for letter.**
-2. Menu sections and dishes → `MENU_SECTIONS`. Mark six dishes
-   `signature: true` — those are the only ones that get a photo.
-3. Tasting menu courses → `TASTING_MENU` (7 works best visually; 5–9 is fine).
-4. Photos: overwrite the files in `frontend/public/` — see the Images section
-   above. Keep the filenames.
-5. Hero video: uncomment the `<video>` block in `pages/Home.jsx`, add an 8s
-   muted loop to `public/`, delete the `<img className="hero__still">`.
+* Desktop
+* Laptop
+* Tablet
+* Mobile
 
-## Already in
+Special attention has been given to mobile viewport behavior.
 
-Floating WhatsApp button with pre-filled `wa.me` message · click-to-call ·
-sticky mobile bar (2 actions only) · Google Maps embed + Get directions ·
-reviews block wired to the API · Restaurant schema with `servesCuisine`,
-`priceRange`, `acceptsReservations`, opening hours · NAP and hours as real text
-in the footer · lazy-loaded images · visible keyboard focus · skip link ·
-reduced-motion respected · privacy page.
+Instead of relying only on traditional `100vh`, the project uses modern viewport units such as:
 
-## Still to do before a client sees it
+```css
+100svh
+100dvh
+```
 
-- Real photos over the generated placeholders, and the hero video loop
-- Swap the reviews block for the live Google widget (or proxy the Places API
-  through `/api/reviews` — the endpoint is already there)
-- PageSpeed before/after screenshot vs their current site or JustDial listing
-- Test the WhatsApp button on the actual phone you'll demo with
+This helps avoid the common mobile browser URL-bar viewport problem.
+
+---
+
+## ♿ Accessibility
+
+Accessibility considerations include:
+
+* Keyboard-visible focus states
+* Skip navigation link
+* Semantic content
+* Reduced-motion support
+* Accessible navigation
+* Mobile-friendly controls
+
+Users with:
+
+```text
+prefers-reduced-motion: reduce
+```
+
+will receive a simplified experience with motion effects disabled.
+
+---
+
+## 🖼️ Images
+
+The project currently includes generated placeholder restaurant imagery so that the demo remains visually complete.
+
+The placeholders can be replaced with the client's actual photography without changing the component structure.
+
+### Main image assets
+
+| Asset               | Ratio | Usage                   |
+| ------------------- | ----: | ----------------------- |
+| `hero-poster.webp`  |  16:9 | Hero background         |
+| `chef-kanwar.webp`  |   4:5 | Chef section            |
+| `baithak-room.webp` | 16:10 | Private dining          |
+| `durbar-room.webp`  | 16:10 | Private dining          |
+| Dish images         |   3:4 | Menu & signature dishes |
+
+### Replacing images
+
+Keep the existing filenames and replace the files inside:
+
+```text
+frontend/public/
+```
+
+No component changes should be required.
+
+---
+
+## 🔄 Regenerating Placeholder Images
+
+If the dish list changes, placeholder images can be regenerated with:
+
+```bash
+python tools/make_placeholders.py
+```
+
+---
+
+## ⚙️ Customizing for a Real Restaurant
+
+The project is structured so the website can be adapted for another restaurant with minimal code changes.
+
+The primary content sources are:
+
+```text
+backend/app/content.py
+frontend/src/data/site.js
+```
+
+Keep both files synchronized.
+
+### Restaurant information
+
+Update:
+
+* Restaurant name
+* Address
+* Phone number
+* WhatsApp number
+* Opening hours
+* Google Maps location
+* Website information
+* Menu
+* Signature dishes
+* Tasting menu
+
+### Images
+
+Replace the existing files inside:
+
+```text
+frontend/public/
+```
+
+while keeping the same filenames.
+
+### Tasting Menu
+
+The tasting experience is configured through:
+
+```text
+TASTING_MENU
+```
+
+A 5–9 course menu works well for the interaction.
+
+---
+
+## 📞 Customer Conversion Features
+
+The website is designed not only as a visual showcase but also as a restaurant conversion experience.
+
+It includes:
+
+* **WhatsApp CTA**
+* **Click-to-call**
+* **Table reservation**
+* **Google Maps**
+* **Get Directions**
+* **Restaurant reviews**
+* **Opening hours**
+* **NAP information**
+* **Restaurant structured data**
+
+The primary goal is simple:
+
+> **Turn a website visitor into a restaurant guest.**
+
+---
+
+## 🧩 Current Architecture
+
+```text
+                ┌─────────────────────┐
+                │     React + Vite    │
+                │      Frontend       │
+                └──────────┬──────────┘
+                           │
+                    /api/* requests
+                           │
+                           ▼
+                ┌─────────────────────┐
+                │       FastAPI       │
+                │       Backend       │
+                └──────────┬──────────┘
+                           │
+                           ▼
+                ┌─────────────────────┐
+                │  Restaurant Content │
+                │    content.py       │
+                └─────────────────────┘
+```
+
+There is currently **no database**.
+
+Reservation/form submissions are held in memory and are lost when the backend restarts. This is intentional for the demonstration/pitch version.
+
+For production usage, a persistent database and proper reservation management system should be added.
+
+---
+
+## 🔐 Production Considerations
+
+Before using this project for a real restaurant, consider adding:
+
+* PostgreSQL / Supabase database
+* Persistent reservation storage
+* Email/SMS/WhatsApp reservation notifications
+* Authentication for restaurant staff
+* Admin dashboard
+* Server-side validation
+* Rate limiting
+* Production logging
+* Error monitoring
+* Real Google reviews integration
+* Real restaurant photography
+* Optimized WebP/AVIF assets
+* Production SEO metadata
+* Analytics
+* Privacy and consent management
+
+---
+
+## 🚧 Roadmap
+
+* [ ] Replace placeholder images with real restaurant photography
+* [ ] Add real hero video
+* [ ] Connect live Google reviews
+* [ ] Add persistent reservation database
+* [ ] Add restaurant admin dashboard
+* [ ] Add reservation confirmation notifications
+* [ ] Run Lighthouse / PageSpeed optimization
+* [ ] Complete real-device WhatsApp testing
+* [ ] Add production analytics
+
+---
+
+## 🎯 Project Purpose
+
+**Mehfil by Kanwar** was created as a premium restaurant website concept demonstrating how modern frontend development can combine:
+
+```text
+Premium UI/UX
+      +
+3D Web Interactions
+      +
+Responsive Design
+      +
+Accessibility
+      +
+Conversion-focused CTAs
+      +
+FastAPI Backend
+```
+
+The project is particularly focused on creating a restaurant experience that feels **premium, atmospheric, and interactive**, rather than functioning as a basic static restaurant website.
+
+---
+
+## 👩‍💻 Author
+
+**Anshika Mishra**
+
+GitHub: [@Anshika113](https://github.com/Anshika113)
+
+---
+
+## 📄 License
+
+This project is intended as a portfolio/demo project.
+
+Restaurant branding, photography, menu content, logos, and other client-specific assets should be replaced or licensed appropriately before commercial use.
