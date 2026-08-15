@@ -1,4 +1,4 @@
-# Mehfil by Kanwar — restaurant demo (Theme 1)
+# Mehfil by Kanwar — restaurant
 
 Upscale North Indian restaurant, Hazratganj Lucknow. Four pages: Home, Menu,
 Private Dining, Reserve. One job — get a table reservation.
