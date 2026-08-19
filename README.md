@@ -1,7 +1,8 @@
 # Mehfil by Kanwar 🍽️
 
 > A premium restaurant website concept for **Mehfil by Kanwar**, an upscale North Indian dining experience in Hazratganj, Lucknow.
-Live Demo: https://mehfil-by-kanwar.pages.dev
+> Live Demo: https://mehfil-by-kanwar.pages.dev
+> 
 A modern, immersive restaurant website designed with a strong focus on **visual storytelling, 3D interactions, mobile responsiveness, accessibility, and table reservations**.
 
 The project uses a **React + Vite frontend** with a lightweight **FastAPI backend** for restaurant content and reservation-related API functionality.
